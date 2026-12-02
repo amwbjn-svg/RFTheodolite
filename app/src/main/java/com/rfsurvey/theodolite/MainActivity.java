@@ -1,5 +1,5 @@
 package com.rfsurvey.theodolite;
-import android.app.*;import android.os.*;import android.content.*;import android.content.pm.PackageManager;import android.graphics.*;import android.hardware.*;import android.location.*;import android.view.*;import android.widget.*;import android.provider.MediaStore;import java.util.Locale;
+import android.app.*;import android.os.*;import android.content.*;import android.content.pm.PackageManager;import android.graphics.*;import android.hardware.Camera;import android.hardware.GeomagneticField;import android.hardware.Sensor;import android.hardware.SensorEvent;import android.hardware.SensorEventListener;import android.hardware.SensorManager;import android.location.*;import android.view.*;import android.widget.*;import android.provider.MediaStore;import java.util.Locale;
 
 public class MainActivity extends Activity implements SensorEventListener, LocationListener, SurfaceHolder.Callback {
  SensorManager sm; LocationManager lm; Location fix; Camera camera; SurfaceView preview; HUD hud; FrameLayout root; float az,el,roll; int accuracy=-1; boolean measured=false; double targetAz=180,targetEl=50; boolean target=false; String status="Waiting for sensors"; float[] matrix=new float[9];
