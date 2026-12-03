@@ -34,8 +34,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk RFTheodolite.apk
-          if gh release view v0.1.1 >/dev/null 2>&1; then
-            gh release view v0.1.1 --json assets --jq '.assets[].name' | grep -Fxq RFTheodolite.apk || gh release upload v0.1.1 RFTheodolite.apk
+          if gh release view v0.1.2 >/dev/null 2>&1; then
+            gh release view v0.1.2 --json assets --jq '.assets[].name' | grep -Fxq RFTheodolite.apk || gh release upload v0.1.2 RFTheodolite.apk
           else
-            gh release create v0.1.1 RFTheodolite.apk --target "$GITHUB_SHA" --title "RF Theodolite 0.1.1" --notes "Tap-to-capture, orientation-aware photos, and estimated obstacle distances. Debug-signed APK for Android 10 and later." --prerelease
+            gh release create v0.1.2 RFTheodolite.apk --target "$GITHUB_SHA" --title "RF Theodolite 0.1.2" --notes "Tap-to-capture, orientation-aware photos, estimated obstacle distances, GPS coordinates and compass directions. Debug-signed APK for Android 10 and later." --prerelease
           fi
